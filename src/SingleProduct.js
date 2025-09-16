@@ -31,9 +31,10 @@ const SingleProduct = () => {
     reviews,
     image,
   } = singleProduct;
-
+ console.log(singleProduct)
   useEffect(() => {
-    getSingleProduct(`${API}?id=${id}`);
+   getSingleProduct(`${API}?id=${id}`);
+   
   }, []);
 
   if (isSingleLoading) {

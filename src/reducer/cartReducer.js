@@ -1,15 +1,16 @@
 const cartReducer = (state, action) => {
   if (action.type === "ADD_TO_CART") {
     let { id, color, amount, product } = action.payload;
-
+    console.log("action payload", action.payload);
+    debugger;
     // tackle the existing product
 
-    let existingProduct = state.cart.find(
+    let existingProduct = state?.cart?.find(
       (curItem) => curItem.id === id + color
     );
 
     if (existingProduct) {
-      let updatedProduct = state.cart.map((curElem) => {
+      let updatedProduct = state?.cart?.map((curElem) => {
         if (curElem.id === id + color) {
           let newAmount = curElem.amount + amount;
 
@@ -41,14 +42,14 @@ const cartReducer = (state, action) => {
 
       return {
         ...state,
-        cart: [...state.cart, cartProduct],
+        cart: [...state?.cart, cartProduct],
       };
     }
   }
 
    // to set the increment and decrement
    if (action.type === "SET_DECREMENT") {
-    let updatedProduct = state.cart.map((curElem) => {
+    let updatedProduct = state?.cart?.map((curElem) => {
       if (curElem.id === action.payload) {
         let decAmount = curElem.amount - 1;
 
@@ -68,7 +69,7 @@ const cartReducer = (state, action) => {
   }
 
   if (action.type === "SET_INCREMENT") {
-    let updatedProduct = state.cart.map((curElem) => {
+    let updatedProduct = state?.cart?.map((curElem) => {
       if (curElem.id === action.payload) {
         let incAmount = curElem.amount + 1;
 
@@ -87,7 +88,7 @@ const cartReducer = (state, action) => {
     return { ...state, cart: updatedProduct };
   }
   if (action.type === "CART_ITEM_PRICE_TOTAL") {
-    let { total_item, total_price } = state.cart.reduce(
+    let { total_item, total_price } = state?.cart?.reduce(
       (accum, curElem) => {
         let { price, amount } = curElem;
 

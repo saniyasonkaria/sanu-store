@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useReducer } from "react";
 import axios from "axios";
-import reducer from '../reducer/ProductReducer'
+import reducer from "../reducer/ProductReducer";
 
 const AppContext = createContext();
 
@@ -36,7 +36,24 @@ const AppProvider = ({ children }) => {
     try {
       const res = await axios.get(url);
       const singleProduct = await res.data;
-      dispatch({ type: "SET_SINGLE_PRODUCT", payload: singleProduct });
+      const mockProduct = {
+        id: "iphone16",
+        name: "iPhone 16",
+        company: "Apple",
+        price: 149999,
+        description: "This data is mock. The iPhone 16 is a smartphone designed, developed, and marketed by Apple Inc. It features a sleek design, advanced camera system, and powerful performance with the latest A-series chip. The device runs on iOS, offering a seamless user experience with access to the App Store and various Apple services.",
+        category: "Electronics",
+        stock: 12,
+        stars: 4.2,
+        reviews: 120000,
+        colors:["#f357dcff", "#000000", "#CDD0D0"],
+        image: [
+          { url: "https://rukminim2.flixcart.com/image/704/844/xif0q/mobile/o/8/z/-original-imah4jykj39bgzsh.jpeg?q=90&crop=false" },
+          { url: "https://electronicparadise.in/cdn/shop/files/Apple_iPhone_16_128GB_-_Pink_3.webp?v=1729159309&width=1214" },
+          { url: "https://rukminim2.flixcart.com/image/416/416/xif0q/mobile/t/n/s/-original-imah4jyfrrhgvyht.jpeg?q=70&crop=false" },
+        ],
+      };
+      dispatch({ type: "SET_SINGLE_PRODUCT", payload:mockProduct });
     } catch (error) {
       dispatch({ type: "SET_SINGLE_ERROR" });
     }

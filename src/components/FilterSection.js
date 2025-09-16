@@ -55,7 +55,7 @@ const FilterSection = () => {
           {categoryData.map((curElem, index) => {
             return (
               <button
-                key={curElem.id}
+                key={curElem}
                 type="button"
                 name="category"
                 value={curElem}
@@ -79,7 +79,7 @@ const FilterSection = () => {
             onClick={updateFilterValue}>
             {companyData?.map((curElem, index) => {
               return (
-                <option key={curElem.id} value={curElem} name="company">
+                <option key={curElem} value={curElem} name="company">
                   {curElem}
                 </option>
               );
