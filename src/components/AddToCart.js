@@ -21,8 +21,6 @@ const AddToCart = ({ product }) => {
   const setIncrease = () => {
     amount < stock ? setAmount(amount + 1) : setAmount(stock);
   };
-  debugger
-
   return (
     <Wrapper>
       <div className="colors">
