@@ -56,6 +56,8 @@ const filterReducer = (state, action) => {
             return a.name.localeCompare(b.name);
           case "z-a":
             return b.name.localeCompare(a.name);
+             default:
+          return 0 ;
         }
       };
       newProduct = tempProduct.sort(sortingProduct);
@@ -102,13 +104,13 @@ const filterReducer = (state, action) => {
     
           if (category !== "all") {
             tempFilterProduct = tempFilterProduct.filter(
-              (curElem) => curElem.category == category
+              (curElem) => curElem.category ===category
             );
           }
     
           if (company !== "all") {
             tempFilterProduct = tempFilterProduct.filter(
-              (curElem) => curElem.company.toLowerCase() == company.toLowerCase()
+              (curElem) => curElem.company.toLowerCase() === company.toLowerCase()
             );
           }
     
@@ -117,9 +119,9 @@ const filterReducer = (state, action) => {
               curElem.colors.includes(color)
             );
           }
-          if (price == 0) {
+          if (price === 0) {
             tempFilterProduct = tempFilterProduct.filter(
-              (curElem) => curElem.price == price
+              (curElem) => curElem.price === price
             );
           } else {
             tempFilterProduct = tempFilterProduct.filter(
